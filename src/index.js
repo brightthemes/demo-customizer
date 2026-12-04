@@ -3,9 +3,14 @@ import css from './main.css?inline'
 import template from './widget.html?raw'
 import { createCustomize } from './state.js'
 import { isPreviewFrame } from './preview.js'
+import { addHostedOn } from './hosted.js'
 
 const script = document.currentScript
 const themeId = script?.getAttribute('data-theme') || 'glass'
+
+// On the page and in the preview iframe alike
+if (document.body) addHostedOn()
+else document.addEventListener('DOMContentLoaded', () => addHostedOn())
 
 // The preview iframe renders the same page, code injection included: the customizer runs only on the page itself.
 if (!isPreviewFrame()) {
