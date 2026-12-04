@@ -1,7 +1,7 @@
-// "Hosted on Synaps" after the footer's "Published with Ghost" line, on the demos Synaps Media hosts. A Synaps
+// "Hosted on Synaps Media" after the footer's "Published with Ghost" line, on the demos Synaps Media hosts. A Synaps
 // site is told by its address (*.synaps.media) or, once on its own domain, by its files on cdn.synaps.media; the
 // demos hosted elsewhere don't get it. Runs in the preview iframe too, so a preview's footer matches the page.
-const SYNAPS = 'https://synapsmedia.com/'
+const SYNAPS = 'https://www.synapsmedia.com/?ref=brightthemes'
 
 function onSynaps(doc) {
   if (/(^|\.)synaps\.media$/.test(doc.location.hostname)) return true
@@ -18,7 +18,7 @@ export function addHostedOn(doc = document) {
   const link = doc.createElement('a')
   link.href = SYNAPS
   link.className = ghost.className
-  link.textContent = 'Synaps'
+  link.textContent = 'Synaps Media'
 
   const holder = ghost.parentElement
   if (holder.tagName === 'SPAN') {
