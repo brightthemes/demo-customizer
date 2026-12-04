@@ -28,7 +28,7 @@ lists in `show` (backgrounds, patterns, font weights, card styles), never ones t
 images.
 
 On the demos Synaps Media hosts (a `*.synaps.media` address, or files on `cdn.synaps.media` once a demo has its
-own domain), it also adds "Hosted on Synaps" after the footer's "Published with Ghost" line, in the page and in the
+own domain), it also adds "Hosted on Synaps Media" (linking to synapsmedia.com) after the footer's "Published with Ghost" line, in the page and in the
 previews (`src/hosted.js`). Demos hosted elsewhere don't get it.
 
 ## Commands
