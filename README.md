@@ -27,6 +27,10 @@ lists in `show` (backgrounds, patterns, font weights, card styles), never ones t
 `overrides` in `src/config.js` lists those settings per theme, hides a color setting, renames settings, or adds cover
 images.
 
+On the demos Synaps Media hosts (a `*.synaps.media` address, or files on `cdn.synaps.media` once a demo has its
+own domain), it also adds "Hosted on Synaps" after the footer's "Published with Ghost" line, in the page and in the
+previews (`src/hosted.js`). Demos hosted elsewhere don't get it.
+
 ## Commands
 
 - `npm run sync`: copies every theme's settings into `src/themes.json`, from the theme repos next to this one

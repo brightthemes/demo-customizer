@@ -3,6 +3,8 @@
 // theme's settings. Only the values sent change. The page is shown in an iframe over the real one, so nothing is
 // stored: a reload or a link click shows the demo as it is.
 
+import { addHostedOn } from './hosted.js'
+
 let frame = null
 let request = 0
 let controller = null
@@ -67,6 +69,7 @@ export async function render(params, host, prepare) {
   next.contentWindow.scrollTo(0, scroll)
   wire(next.contentWindow)
   try { prepare?.(next.contentDocument) } catch {}
+  try { addHostedOn(next.contentDocument) } catch {}
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
   next.style.visibility = 'visible'
   frame?.remove()
