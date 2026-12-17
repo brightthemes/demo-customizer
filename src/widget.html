@@ -123,16 +123,16 @@
 
       <div x-show="shown === 'themes'">
         <template x-if="shown === 'themes'">
-          <ul class="flex flex-col m-0 p-0 list-none divide-y divide-neutral-200">
+          <ul class="flex flex-col gap-6 m-0 p-0 list-none">
             <template x-for="item in catalog()" :key="item.slug">
-              <li class="py-3 first:pt-0">
-                <a class="group flex flex-col gap-2 text-neutral-900 no-underline" :href="item.demo">
-                  <img class="block w-full aspect-[4/3] object-cover object-top rounded-lg border border-neutral-200 bg-neutral-100" :src="item.image" alt="" width="280" height="210" loading="lazy">
-                  <span class="flex flex-col min-w-0">
-                    <strong class="text-sm font-medium group-hover:underline underline-offset-2" x-text="item.name"></strong>
-                    <span class="truncate text-xs text-neutral-500" x-text="tagline(item)"></span>
-                  </span>
+              <li class="group flex flex-col gap-2.5">
+                <a class="block aspect-[4/3] overflow-hidden pt-4 px-4 rounded-xl border border-neutral-200 bg-neutral-100 transition-colors group-hover:bg-neutral-200" :href="item.demo" tabindex="-1" aria-hidden="true">
+                  <img class="block size-full object-cover object-top rounded-t-md shadow-sm" :src="item.image" alt="" width="280" height="210" loading="lazy">
                 </a>
+                <div class="flex items-baseline justify-between gap-3">
+                  <a class="text-base font-semibold text-neutral-900 no-underline hover:underline underline-offset-2" :href="item.demo" x-text="item.name"></a>
+                  <a class="inline-flex items-center gap-0.5 text-sm text-neutral-600 underline underline-offset-2 decoration-neutral-300 hover:text-neutral-900 hover:decoration-neutral-900" :href="detailsUrl(item)" :aria-label="item.name + ' details'">Details<svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+                </div>
               </li>
             </template>
           </ul>
@@ -140,7 +140,7 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-between gap-3 shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-neutral-200">
+    <div x-show="shown !== 'themes'" class="flex items-center justify-between gap-3 shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-neutral-200">
       <a class="inline-flex items-center gap-1 text-sm font-medium text-neutral-900 no-underline hover:underline underline-offset-2" :href="docsUrl()">Theme docs<svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <a class="inline-flex items-center h-9 px-3.5 rounded-lg bg-neutral-900 text-sm font-medium text-white no-underline transition-colors hover:bg-neutral-700" :href="buyUrl()" x-text="'Buy ' + themeName"></a>
     </div>
