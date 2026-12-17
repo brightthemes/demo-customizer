@@ -58,7 +58,7 @@ export async function render(params, host, prepare) {
   next.setAttribute('data-bt-preview', '')
   next.title = document.title
   next.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#fff;visibility:hidden'
-  next.srcdoc = html
+  next.srcdoc = lookOnly(html)
   document.body.append(next)
 
   await ready(next)
@@ -77,22 +77,43 @@ export async function render(params, host, prepare) {
   cover(host)
 }
 
+// The preview is for the look: Ghost's member, search, payment and stats scripts are left out, as fetching them
+// held the preview back by about half a second (Sign in, Subscribe and Search don't open in a preview).
+const notForLooks = /<script\b[^>]*\bsrc="[^"]*(?:@tryghost\/portal|@tryghost\/sodo-search|js\.stripe\.com|member-attribution|ghost-stats|comment-counts)[^"]*"[^>]*>\s*<\/script>/g
+
+export function lookOnly(html) {
+  return html.replace(notForLooks, '')
+}
+
 // Shown once the preview's DOM and deferred scripts have run, without waiting for every image.
+// The check keeps polling: a listener added after DOMContentLoaded has fired would never be called, and the preview
+// would stay hidden ("Updating…") on pages whose images keep the frame short of `complete`.
 function ready(iframe) {
   return new Promise((resolve) => {
     const started = Date.now()
+    let listening = false
+    let done = false
+    const finish = () => { if (!done) { done = true; resolve() } }
     const check = () => {
+      if (done) return
       const doc = iframe.contentDocument
       if (doc && doc.URL === 'about:srcdoc' && doc.readyState !== 'loading') {
-        if (doc.readyState === 'complete') resolve()
-        else iframe.contentWindow.addEventListener('DOMContentLoaded', () => setTimeout(resolve, 50), { once: true })
-        return
+        if (doc.readyState === 'complete' || domLoaded(iframe.contentWindow)) return finish()
+        if (!listening) {
+          listening = true
+          iframe.contentWindow.addEventListener('DOMContentLoaded', () => setTimeout(finish, 50), { once: true })
+        }
       }
-      if (Date.now() - started > 8000) resolve()
+      if (Date.now() - started > 8000) finish()
       else setTimeout(check, 30)
     }
     check()
   })
+}
+
+// Whether the frame's DOMContentLoaded has already run.
+function domLoaded(win) {
+  try { return win.performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd > 0 } catch { return false }
 }
 
 // The page underneath is hidden from scrolling, focus and screen readers while the preview covers it.

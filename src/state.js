@@ -1,7 +1,7 @@
 import { themes, headingFonts, bodyFonts } from './catalog.js'
 import { controlsFor, pageGroup } from './config.js'
 import { render, currentDocument } from './preview.js'
-import { readSetting, writeSetting, themeFont, ghostFont, isDark } from './read.js'
+import { readSetting, writeSetting, writeFonts, themeFont, ghostFont, isDark } from './read.js'
 
 const names = (list, own) => [{ value: '', label: own ? 'Theme font (' + own + ')' : 'Theme font' }, ...list.map((name) => ({ value: name, label: name }))]
 
@@ -24,6 +24,7 @@ export function createCustomize(themeId, host) {
     covers,
     accent: '#1a1a1a',
     accentChanged: false,
+    fontsChanged: false,
     heading: '',
     body: '',
     cover: '',
@@ -49,7 +50,8 @@ export function createCustomize(themeId, host) {
       this.bodyOptions = names(bodyFonts, this.body ? '' : themeFont('body'))
       for (const setting of this.settings) {
         let value = null
-        try { value = readSetting(setting.read, setting) } catch {}
+        if (setting.demo !== undefined) value = setting.demo
+        else try { value = readSetting(setting.read, setting) } catch {}
         if (value === null || value === undefined) value = setting.type === 'boolean' ? String(Boolean(setting.default)) : setting.default
         if (value !== null && value !== undefined) this.current[setting.key] = String(value)
       }
@@ -155,8 +157,11 @@ export function createCustomize(themeId, host) {
       this.update()
     },
 
+    // The font shows at once, as Ghost would add it; Ghost's render follows.
     setFont(which, value) {
       this[which] = value
+      this.fontsChanged = true
+      try { writeFonts(this.heading, this.body, currentDocument()) } catch {}
       this.update()
     },
 
@@ -179,6 +184,7 @@ export function createCustomize(themeId, host) {
     // The values chosen so far, on a page Ghost has just rendered (it may predate the last change).
     local(doc) {
       if (this.accentChanged) doc.documentElement.style.setProperty('--ghost-accent-color', this.accent)
+      if (this.fontsChanged) writeFonts(this.heading, this.body, doc)
       for (const setting of this.settings) {
         if (setting.key in this.values) writeSetting(setting.read, this.values[setting.key], doc)
       }

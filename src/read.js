@@ -55,11 +55,16 @@ export function readSetting(reader, setting, doc = document) {
   return null
 }
 
-// The font the theme itself uses for headings or body text, for the "Theme font" option.
+// The font the theme itself uses for headings or body text, for the "Theme font" option: the theme's --font-heading /
+// --font-body on the body, else a heading or paragraph that is on show (not a hidden label such as Gazet's
+// "Breaking news", set in the system font).
 export function themeFont(which, doc = document) {
-  const el = which === 'heading' ? doc.querySelector('h1, h2') : doc.querySelector('main p, p') || doc.body
-  if (!el) return ''
-  return getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim()
+  const first = (value) => value.split(',')[0].replace(/["']/g, '').trim()
+  const variable = getComputedStyle(doc.body).getPropertyValue(which === 'heading' ? '--font-heading' : '--font-body')
+  if (variable && !variable.includes('var(')) return first(variable)
+  const selector = which === 'heading' ? 'h1, h2, h3' : 'main p, p'
+  const el = [...doc.querySelectorAll(selector)].find((node) => node.getBoundingClientRect().width > 40) || doc.body
+  return first(getComputedStyle(el).fontFamily)
 }
 
 // Ghost's own font choice, when the site has one.
@@ -107,4 +112,28 @@ export function isDark(doc = document) {
     return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5
   }
   return false
+}
+
+// Ghost's fonts, shown right away while Ghost renders: what Ghost adds to the page for them (the Bunny Fonts
+// stylesheet, --gh-font-heading / --gh-font-body, the gh-font-* body classes), with a few more weights than it
+// may load. An empty value takes our choice off, back to the page's own.
+const slug = (name) => name.toLowerCase().replace(/\s+/g, '-')
+
+export function writeFonts(heading, body, doc = document) {
+  doc.querySelector('link[data-bt-fonts]')?.remove()
+  const families = [heading, body].filter(Boolean).map((name) => slug(name) + ':400,400i,500,600,700,700i')
+  if (families.length) {
+    const link = doc.createElement('link')
+    link.rel = 'stylesheet'
+    link.href = 'https://fonts.bunny.net/css?family=' + [...new Set(families)].join('|')
+    link.setAttribute('data-bt-fonts', '')
+    doc.head.append(link)
+  }
+  for (const [which, name] of [['heading', heading], ['body', body]]) {
+    if (name) doc.documentElement.style.setProperty('--gh-font-' + which, name)
+    else doc.documentElement.style.removeProperty('--gh-font-' + which)
+    if (!name) continue
+    for (const cls of [...doc.body.classList]) if (cls.startsWith('gh-font-' + which + '-')) doc.body.classList.remove(cls)
+    doc.body.classList.add('gh-font-' + which + '-' + slug(name))
+  }
 }
