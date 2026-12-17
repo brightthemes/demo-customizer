@@ -1,9 +1,21 @@
 import { themes, headingFonts, bodyFonts } from './catalog.js'
 import { controlsFor, pageGroup } from './config.js'
 import { render, currentDocument } from './preview.js'
-import { readSetting, writeSetting, writeFonts, themeFont, ghostFont, isDark } from './read.js'
+import { readSetting, writeSetting, writeFonts, themeFont, ghostFont } from './read.js'
 
-const names = (list, own) => [{ value: '', label: own ? 'Theme font (' + own + ')' : 'Theme font' }, ...list.map((name) => ({ value: name, label: name }))]
+const names = (list, own) => [{ value: '', label: own || 'Theme font' }, ...list.map((name) => ({ value: name, label: name }))]
+
+// A few brand colors to try, after the theme's own
+const presetColors = ['#4f46e5', '#0d9488', '#ea580c', '#171717']
+
+// Short choices show as segments, on/off as a switch, longer lists as a select.
+function controlKind(setting) {
+  if (setting.type === 'boolean') return 'switch'
+  if (setting.type === 'color') return 'color'
+  const labels = setting.options.map((option) => option.label)
+  if (labels.length >= 2 && labels.length <= 3 && labels.join('').length <= 22) return 'segments'
+  return 'select'
+}
 
 function readAccent() {
   const raw = getComputedStyle(document.documentElement).getPropertyValue('--ghost-accent-color').trim()
@@ -18,12 +30,15 @@ export function createCustomize(themeId, host) {
   return {
     panel: null,
     shown: null,
-    sheetHeight: null,
     themeId,
+    themeName: themes.find((item) => item.slug === themeId)?.name || themeId.charAt(0).toUpperCase() + themeId.slice(1),
     settings,
     covers,
     accent: '#1a1a1a',
+    defaultAccent: '#1a1a1a',
     accentChanged: false,
+    initialHeading: '',
+    initialBody: '',
     fontsChanged: false,
     heading: '',
     body: '',
@@ -36,16 +51,12 @@ export function createCustomize(themeId, host) {
     bodyOptions: names(bodyFonts),
     timer: null,
     applying: 0,
-    dark: false,
-    schemeObserver: null,
 
     // What the demo shows now, read from the page before the panel draws its controls.
     init() {
-      this.watchScheme()
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.watchScheme())
-      this.accent = readAccent()
-      this.heading = ghostFont('heading')
-      this.body = ghostFont('body')
+      this.accent = this.defaultAccent = readAccent()
+      this.heading = this.initialHeading = ghostFont('heading')
+      this.body = this.initialBody = ghostFont('body')
       this.headingOptions = names(headingFonts, this.heading ? '' : themeFont('heading'))
       this.bodyOptions = names(bodyFonts, this.body ? '' : themeFont('body'))
       for (const setting of this.settings) {
@@ -57,28 +68,35 @@ export function createCustomize(themeId, host) {
       }
     },
 
-    // The buttons sit on the page: lighter on a dark page. Rechecked when the page (or the preview) changes its
-    // scheme, and again after the theme's background transition.
-    watchScheme() {
-      const doc = currentDocument()
-      const check = () => {
-        try { this.dark = isDark(doc) } catch {}
-      }
-      check()
-      this.schemeObserver?.disconnect()
-      this.schemeObserver = new MutationObserver(() => {
-        check()
-        setTimeout(check, 400)
-      })
-      const options = { attributes: true, attributeFilter: ['class', 'style', 'data-color-scheme', 'data-theme'] }
-      this.schemeObserver.observe(doc.documentElement, options)
-      if (doc.body) this.schemeObserver.observe(doc.body, options)
+    // White on every page, with an edge and a shadow so they hold on light and dark themes; black while open.
+    buttonClass(name) {
+      const shadow = 'shadow-[0_1px_2px_rgb(0_0_0/0.08),0_6px_20px_-2px_rgb(0_0_0/0.24)]'
+      if (name && this.panel === name) return 'bg-neutral-900 text-white border-neutral-600 ' + shadow
+      return 'bg-white text-neutral-900 border-neutral-300 hover:bg-neutral-100 ' + shadow
     },
 
-    buttonClass(name) {
-      const open = name && this.panel === name
-      if (this.dark) return open ? 'bg-stone-400/70!' : 'bg-stone-400/40 hover:bg-stone-400/60'
-      return open ? 'bg-stone-900/90!' : 'bg-stone-900/40 hover:bg-stone-900/60'
+    kind(setting) {
+      return controlKind(setting)
+    },
+
+    presets() {
+      return [this.defaultAccent, ...presetColors.filter((color) => color !== this.defaultAccent)]
+    },
+
+    customAccent() {
+      return !this.presets().includes(this.accent)
+    },
+
+    changed(setting) {
+      return setting.key in this.values && this.values[setting.key] !== this.current[setting.key]
+    },
+
+    anyChanged() {
+      return (this.accentChanged && this.accent !== this.defaultAccent)
+        || this.heading !== this.initialHeading
+        || this.body !== this.initialBody
+        || Boolean(this.cover)
+        || this.settings.some((setting) => this.changed(setting))
     },
 
     shownValue(setting) {
@@ -109,34 +127,22 @@ export function createCustomize(themeId, host) {
 
     close() {
       if (!this.panel) return
-      const root = this.el
-      const sheet = root?.querySelector('[data-demo-sheet]')
-      const drawer = root?.querySelector('[data-demo-drawer]')
-      if (sheet) this.sheetHeight = sheet.getBoundingClientRect().height
       this.panel = null
-      const finish = () => {
-        this.sheetHeight = null
-        if (this.panel) return
-        this.shown = null
-      }
-      if (!drawer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        finish()
-        return
-      }
-      const onEnd = (event) => {
-        if (event.target !== drawer || event.propertyName !== 'width') return
-        drawer.removeEventListener('transitionend', onEnd)
-        finish()
-      }
-      drawer.addEventListener('transitionend', onEnd)
       setTimeout(() => {
-        drawer.removeEventListener('transitionend', onEnd)
-        finish()
-      }, 320)
+        if (!this.panel) this.shown = null
+      }, 300)
     },
 
     buyUrl() {
       return 'https://brightthemes.com/themes/' + this.themeId + '?ref=demo'
+    },
+
+    docsUrl() {
+      return 'https://brightthemes.com/docs/' + this.themeId + '/?ref=demo'
+    },
+
+    tagline(item) {
+      return item.title.split(' — ')[1] || ''
     },
 
     themesUrl() {
@@ -173,6 +179,30 @@ export function createCustomize(themeId, host) {
     // Settings the page holds in a CSS variable or a data-* attribute change at once; Ghost's render follows.
     previewValue(setting, value) {
       try { writeSetting(setting.read, value, currentDocument()) } catch {}
+    },
+
+    resetValue(setting) {
+      delete this.values[setting.key]
+      this.previewValue(setting, this.current[setting.key] ?? '')
+      this.update()
+    },
+
+    // Back to the demo as it loaded: Ghost renders the page with nothing changed.
+    resetAll() {
+      const doc = currentDocument()
+      this.values = {}
+      this.accent = this.defaultAccent
+      this.accentChanged = false
+      try { doc.documentElement.style.removeProperty('--ghost-accent-color') } catch {}
+      this.heading = this.initialHeading
+      this.body = this.initialBody
+      if (this.fontsChanged) try { writeFonts(this.heading, this.body, doc) } catch {}
+      this.fontsChanged = false
+      this.cover = ''
+      for (const setting of this.settings) {
+        if (setting.key in this.current) this.previewValue(setting, this.current[setting.key])
+      }
+      this.update()
     },
 
     setValue(setting, value) {
@@ -217,7 +247,6 @@ export function createCustomize(themeId, host) {
           cover: this.cover,
           custom: this.custom(),
         }, host, (doc) => this.local(doc))
-        this.watchScheme()
       } catch {
         if (token === this.applying) this.failed = true
       } finally {
