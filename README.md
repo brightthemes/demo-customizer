@@ -35,6 +35,16 @@ neither homepage nor post settings. Post settings show on posts and pages.
 `overrides` in `src/config.js` lists those settings per theme, hides a color setting, renames settings, or adds cover
 images.
 
+## The panel
+
+Three white buttons at the right edge (Customize, All Ghost themes, Buy), with an edge and a shadow so they hold on
+light and dark themes; the open panel's button turns black. The panel floats 16px in from the edges, white; on phones (under 640px) it is a bottom sheet over a dimmed page, up to 85% of the screen tall, with the same inside, and the buttons step aside while it is open. Selects there use 16px text, so iOS doesn't zoom in.
+Settings show as fits them (`controlKind` in `src/state.js`): on/off as a switch, two or three short options as
+segments, longer lists as a select, colors as a swatch. Brand color offers the theme's own color, four others and a
+custom picker. A changed setting gets an amber dot and its own Reset; the header's button resets everything, and reads
+"Updating…" while Ghost renders (or "Try again" if the render failed). The footer links the theme's docs and buys the
+theme (its page on brightthemes.com, which carries the price and any discount).
+
 On the demos Synaps Media hosts (a `*.synaps.media` address, or files on `cdn.synaps.media` once a demo has its
 own domain), it also adds "Hosted on Synaps Media" (linking to synapsmedia.com) after the footer's "Published with Ghost" line, in the page and in the
 previews (`src/hosted.js`). Demos hosted elsewhere don't get it.
