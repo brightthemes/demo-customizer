@@ -14,7 +14,7 @@ else document.addEventListener('DOMContentLoaded', () => addHostedOn())
 
 // The preview iframe renders the same page, code injection included: the customizer runs only on the page itself.
 if (!isPreviewFrame()) {
-  const host = document.createElement('bt-customize')
+  const host = document.createElement('bright-customize')
   host.style.cssText = 'position:relative;z-index:2147483001'
   Alpine.data('customize', () => createCustomize(themeId, host))
 
