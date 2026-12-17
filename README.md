@@ -43,7 +43,8 @@ Settings show as fits them (`controlKind` in `src/state.js`): on/off as a switch
 segments, longer lists as a select, colors as a swatch. Brand color offers the theme's own color, four others and a
 custom picker. A changed setting gets an amber dot and its own Reset; the header's button resets everything, and reads
 "Updating…" while Ghost renders (or "Try again" if the render failed). The footer links the theme's docs and buys the
-theme (its page on brightthemes.com, which carries the price and any discount).
+theme (its page on brightthemes.com, which carries the price and any discount). All Ghost themes opens a plain list
+with no footer: each theme's screenshot in a gray frame, its name (to its demo) and Details (to its page), no prices.
 
 On the demos Synaps Media hosts (a `*.synaps.media` address, or files on `cdn.synaps.media` once a demo has its
 own domain), it also adds "Hosted on Synaps Media" (linking to synapsmedia.com) after the footer's "Published with Ghost" line, in the page and in the

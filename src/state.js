@@ -138,15 +138,15 @@ export function createCustomize(themeId, host) {
     },
 
     docsUrl() {
-      return 'https://brightthemes.com/docs/' + this.themeId + '/?ref=demo'
+      return 'https://brightthemes.com/docs/' + this.themeId + '?ref=demo'
     },
 
-    tagline(item) {
-      return item.title.split(' — ')[1] || ''
+    detailsUrl(item) {
+      return 'https://brightthemes.com/themes/' + item.slug + '?ref=demo'
     },
 
     themesUrl() {
-      return 'https://brightthemes.com/themes/?ref=demo'
+      return 'https://brightthemes.com/themes?ref=demo'
     },
 
     // While the color picker moves, only the color variable changes; Ghost renders the page when it's let go.
