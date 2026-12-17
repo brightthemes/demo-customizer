@@ -29,6 +29,7 @@ export function createCustomize(themeId, host) {
   const { settings, covers } = controlsFor(themeId, pageGroup())
   return {
     panel: null,
+    drag: null,
     shown: null,
     themeId,
     themeName: themes.find((item) => item.slug === themeId)?.name || themeId.charAt(0).toUpperCase() + themeId.slice(1),
@@ -131,6 +132,36 @@ export function createCustomize(themeId, host) {
       setTimeout(() => {
         if (!this.panel) this.shown = null
       }, 300)
+    },
+
+    // Phones: drag the sheet down by its grab bar or header to close it; a short drag springs back.
+    dragStart(event) {
+      if (!this.panel || event.button > 0 || !matchMedia('(max-width: 639.98px)').matches) return
+      if (event.target.closest('button, a, select, input')) return
+      this.drag = { id: event.pointerId, y: event.clientY, t: event.timeStamp, dy: 0, v: 0 }
+      event.currentTarget.setPointerCapture(event.pointerId)
+      this.$refs.sheet.style.transition = 'none'
+    },
+
+    dragMove(event) {
+      const drag = this.drag
+      if (!drag || event.pointerId !== drag.id) return
+      const dy = Math.max(0, event.clientY - drag.y)
+      const dt = event.timeStamp - drag.t
+      if (dt > 0) drag.v = (dy - drag.dy) / dt
+      drag.dy = dy
+      drag.t = event.timeStamp
+      this.$refs.sheet.style.translate = '0 ' + dy + 'px'
+    },
+
+    dragEnd(event) {
+      const drag = this.drag
+      if (!drag || event.pointerId !== drag.id) return
+      this.drag = null
+      const sheet = this.$refs.sheet
+      sheet.style.transition = ''
+      sheet.style.translate = ''
+      if (drag.dy > Math.min(120, sheet.offsetHeight / 4) || (drag.dy > 24 && drag.v > 0.5)) this.close()
     },
 
     buyUrl() {
