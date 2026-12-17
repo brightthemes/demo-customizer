@@ -70,7 +70,7 @@ export function createCustomize(themeId, host) {
 
     // White on every page, with an edge and a shadow so they hold on light and dark themes; black while open.
     buttonClass(name) {
-      const shadow = 'shadow-[0_1px_2px_rgb(0_0_0/0.08),0_6px_20px_-2px_rgb(0_0_0/0.24)]'
+      const shadow = 'shadow-[0_1px_3px_rgb(0_0_0/0.12),0_8px_24px_-2px_rgb(0_0_0/0.36)]'
       if (name && this.panel === name) return 'bg-neutral-900 text-white border-neutral-600 ' + shadow
       return 'bg-white text-neutral-900 border-neutral-300 hover:bg-neutral-100 ' + shadow
     },
