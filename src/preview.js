@@ -58,7 +58,7 @@ export async function render(params, host, prepare) {
   next.setAttribute('data-bt-preview', '')
   next.title = document.title
   next.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#fff;visibility:hidden'
-  next.srcdoc = html
+  next.srcdoc = lookOnly(html)
   document.body.append(next)
 
   await ready(next)
@@ -75,6 +75,14 @@ export async function render(params, host, prepare) {
   frame?.remove()
   frame = next
   cover(host)
+}
+
+// The preview is for the look: Ghost's member, search, payment and stats scripts are left out, as fetching them
+// held the preview back by about half a second (Sign in, Subscribe and Search don't open in a preview).
+const notForLooks = /<script\b[^>]*\bsrc="[^"]*(?:@tryghost\/portal|@tryghost\/sodo-search|js\.stripe\.com|member-attribution|ghost-stats|comment-counts)[^"]*"[^>]*>\s*<\/script>/g
+
+export function lookOnly(html) {
+  return html.replace(notForLooks, '')
 }
 
 // Shown once the preview's DOM and deferred scripts have run, without waiting for every image.

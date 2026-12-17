@@ -15,7 +15,11 @@ Nothing is stored: a reload or a link click shows the demo as it is.
 
 While Ghost renders, settings the page holds in a CSS variable or a `data-*` attribute (colors, font weights,
 backgrounds, patterns) change on the page right away, from their reader in reverse (`writeSetting` in `src/read.js`);
-the render then replaces the page. A newer change cancels a render still in progress.
+Ghost's fonts do too: the customizer adds what Ghost would (the Bunny Fonts stylesheet,
+`--gh-font-heading` / `--gh-font-body`, the `gh-font-*` body classes). The render then replaces the page. A newer
+change cancels a render still in progress. The render is shown for the look only: Ghost's member, search, payment and
+stats scripts are left out of it (Sign in, Subscribe and Search don't open in a preview), which shows it about half a
+second sooner.
 
 The panel opens on what the demo shows: each control reads its current value from the page (`src/read.js`), from
 the attribute, presence flag or CSS variable the theme's templates write it to. `npm run sync` works these readers out
