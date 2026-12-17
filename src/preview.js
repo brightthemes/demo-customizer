@@ -78,21 +78,34 @@ export async function render(params, host, prepare) {
 }
 
 // Shown once the preview's DOM and deferred scripts have run, without waiting for every image.
+// The check keeps polling: a listener added after DOMContentLoaded has fired would never be called, and the preview
+// would stay hidden ("Updating…") on pages whose images keep the frame short of `complete`.
 function ready(iframe) {
   return new Promise((resolve) => {
     const started = Date.now()
+    let listening = false
+    let done = false
+    const finish = () => { if (!done) { done = true; resolve() } }
     const check = () => {
+      if (done) return
       const doc = iframe.contentDocument
       if (doc && doc.URL === 'about:srcdoc' && doc.readyState !== 'loading') {
-        if (doc.readyState === 'complete') resolve()
-        else iframe.contentWindow.addEventListener('DOMContentLoaded', () => setTimeout(resolve, 50), { once: true })
-        return
+        if (doc.readyState === 'complete' || domLoaded(iframe.contentWindow)) return finish()
+        if (!listening) {
+          listening = true
+          iframe.contentWindow.addEventListener('DOMContentLoaded', () => setTimeout(finish, 50), { once: true })
+        }
       }
-      if (Date.now() - started > 8000) resolve()
+      if (Date.now() - started > 8000) finish()
       else setTimeout(check, 30)
     }
     check()
   })
+}
+
+// Whether the frame's DOMContentLoaded has already run.
+function domLoaded(win) {
+  try { return win.performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd > 0 } catch { return false }
 }
 
 // The page underneath is hidden from scrolling, focus and screen readers while the preview covers it.
