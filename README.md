@@ -21,13 +21,17 @@ change cancels a render still in progress. The render is shown for the look only
 stats scripts are left out of it (Sign in, Subscribe and Search don't open in a preview), which shows it about half a
 second sooner.
 
-The panel opens on what the demo shows: each control reads its current value from the page (`src/read.js`), from
-the attribute, presence flag or CSS variable the theme's templates write it to. `npm run sync` works these readers out
-from the templates; `read` in `overrides` covers the settings it can't (classes set in a partial, a value map).
+The panel opens on what the demo shows: `npm run demo` renders the demo's home page with each option of each setting and
+records the one whose render matches (`src/demo.json`). Settings it has no value for (colors, post settings, the demos
+that refuse it) are read from the page (`src/read.js`), from the attribute, presence flag or CSS variable the theme's
+templates write them to: `npm run sync` works these readers out from the templates; `read` in `overrides` covers the
+settings it can't (classes set in a partial, a value map). Otherwise the control opens on the theme's default.
 
-The controls come from each theme's `config.custom` (`src/themes.json`, written by `npm run sync`). The panel keeps
-to the look, not the layout: Ghost's brand color and fonts, the theme's color settings, and the settings each theme
-lists in `show` (backgrounds, patterns, font weights, card styles), never ones that switch partials; homepage settings show on the home page, post settings on posts and pages.
+The controls come from each theme's `config.custom` (`src/themes.json`, written by `npm run sync`): Ghost's brand
+color and fonts, the theme's color settings, and the settings each theme lists in `show`, its look (color scheme, UI
+font, backgrounds, card styles, header) and its home page's layout and sections. Homepage settings show under their
+own heading on the home page, `/` only: the demo's other home pages (`/home-2/` and on) fix their layout, and get
+neither homepage nor post settings. Post settings show on posts and pages.
 `overrides` in `src/config.js` lists those settings per theme, hides a color setting, renames settings, or adds cover
 images.
 
@@ -37,6 +41,8 @@ previews (`src/hosted.js`). Demos hosted elsewhere don't get it.
 
 ## Commands
 
+- `npm run demo`: records each demo's current values into `src/demo.json` (about a minute; the demos behind a
+  Cloudflare challenge keep their previous entry). Run it after `sync`, and when a demo's settings change.
 - `npm run sync`: copies every theme's settings into `src/themes.json`, from the theme repos next to this one
   (or `THEMES_DIR`). Run it after a theme's settings change.
 - `npm run build`: writes `dist/customize.js`, which is committed: the demos load it from jsDelivr at a commit.

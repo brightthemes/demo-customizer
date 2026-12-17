@@ -3,13 +3,13 @@
     "ui_font_family": {
       "type": "select",
       "options": [
-        "sans",
+        "system",
         "serif",
         "mono",
         "heading",
         "body"
       ],
-      "default": "sans"
+      "default": "system"
     },
     "headings_font_weight": {
       "type": "select",
@@ -21,7 +21,7 @@
       ],
       "default": "medium",
       "read": {
-        "css": "--font-weight-headings",
+        "css": "--font-weight-heading",
         "scale": "--font-weight-"
       }
     },
@@ -125,7 +125,7 @@
     "ui_font_family": {
       "type": "select",
       "options": [
-        "sans",
+        "system",
         "serif",
         "mono",
         "heading",
@@ -383,7 +383,7 @@
       ],
       "default": "medium",
       "read": {
-        "css": "--font-weight-headings",
+        "css": "--font-weight-heading",
         "scale": "--font-weight-"
       }
     },
@@ -395,18 +395,24 @@
       ],
       "default": "left"
     },
-    "use_portal_links": {
-      "type": "boolean",
-      "default": true,
-      "read": {
-        "has": "[data-portal=\"account/plans\"]"
-      }
+    "members_links": {
+      "type": "select",
+      "options": [
+        "Portal",
+        "Theme pages"
+      ],
+      "default": "Portal"
     },
-    "subscribe_cta_headline": {
-      "type": "text"
-    },
-    "subscribe_cta_subheading": {
-      "type": "text"
+    "ui_font_family": {
+      "type": "select",
+      "options": [
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
+      ],
+      "default": "system"
     },
     "post_card_comment_count": {
       "type": "boolean",
@@ -504,6 +510,11 @@
       "default": "left",
       "group": "post"
     },
+    "show_updated_date": {
+      "type": "boolean",
+      "default": true,
+      "group": "post"
+    },
     "enable_dropcaps": {
       "type": "boolean",
       "default": true,
@@ -521,10 +532,7 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
     "color_scheme_toggle_position": {
       "type": "select",
@@ -536,37 +544,16 @@
       ],
       "default": "footer"
     },
-    "font_headings": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System",
-        "Bodoni Moda",
-        "Bricolage Grotesque",
-        "DM Sans",
-        "Funnel Sans",
-        "Geist",
-        "Hanken Grotesk",
-        "Inter",
-        "PT Serif",
-        "Spectral"
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
       ],
-      "default": "Geist"
-    },
-    "font_body": {
-      "type": "select",
-      "options": [
-        "System",
-        "Bodoni Moda",
-        "Bricolage Grotesque",
-        "DM Sans",
-        "Funnel Sans",
-        "Geist",
-        "Hanken Grotesk",
-        "Inter",
-        "PT Serif",
-        "Spectral"
-      ],
-      "default": "Geist"
+      "default": "body"
     },
     "dark_theme_logo": {
       "type": "image"
@@ -576,6 +563,14 @@
     },
     "header_cta_url": {
       "type": "text"
+    },
+    "members_links": {
+      "type": "select",
+      "options": [
+        "Portal",
+        "Theme pages"
+      ],
+      "default": "Portal"
     },
     "post_feed_style": {
       "type": "select",
@@ -612,6 +607,7 @@
       "options": [
         "left-side",
         "right-side",
+        "latest issue",
         "none"
       ],
       "default": "none",
@@ -626,11 +622,6 @@
         "none"
       ],
       "default": "inline",
-      "group": "homepage"
-    },
-    "show_featured_issues": {
-      "type": "boolean",
-      "default": false,
       "group": "homepage"
     },
     "show_latest_issues": {
@@ -666,40 +657,18 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
-    "font_headings": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System",
-        "Bricolage Grotesque",
-        "Inter",
-        "Instrument Sans",
-        "Instrument Serif",
-        "Noto Serif Display",
-        "Sometype Mono",
-        "Syne",
-        "Urbanist"
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
       ],
-      "default": "Bricolage Grotesque"
-    },
-    "font_body": {
-      "type": "select",
-      "options": [
-        "System",
-        "Bricolage Grotesque",
-        "Inter",
-        "Instrument Sans",
-        "Instrument Serif",
-        "Noto Serif Display",
-        "Sometype Mono",
-        "Syne",
-        "Urbanist"
-      ],
-      "default": "Bricolage Grotesque"
+      "default": "body"
     },
     "header_action": {
       "type": "select",
@@ -710,6 +679,14 @@
         "subscribe"
       ],
       "default": "listen"
+    },
+    "members_links": {
+      "type": "select",
+      "options": [
+        "Portal",
+        "Theme pages"
+      ],
+      "default": "Portal"
     },
     "header_search": {
       "type": "boolean",
@@ -723,6 +700,38 @@
     },
     "cta_link": {
       "type": "text"
+    },
+    "podcast_owner_email": {
+      "type": "text"
+    },
+    "podcast_category": {
+      "type": "select",
+      "options": [
+        "Arts",
+        "Business",
+        "Comedy",
+        "Education",
+        "Fiction",
+        "Government",
+        "Health & Fitness",
+        "History",
+        "Kids & Family",
+        "Leisure",
+        "Music",
+        "News",
+        "Religion & Spirituality",
+        "Science",
+        "Society & Culture",
+        "Sports",
+        "Technology",
+        "True Crime",
+        "TV & Film"
+      ],
+      "default": "Technology"
+    },
+    "podcast_explicit": {
+      "type": "boolean",
+      "default": false
     },
     "hero_headline": {
       "type": "text",
@@ -751,6 +760,7 @@
         "image on right",
         "image on left",
         "image below & centered",
+        "latest episode",
         "hidden"
       ],
       "default": "image on right & under header",
@@ -771,14 +781,6 @@
       "default": "horizontal",
       "group": "homepage"
     },
-    "styled_episode_number": {
-      "type": "boolean",
-      "default": false,
-      "group": "homepage",
-      "read": {
-        "has": "[data-styled-episode-number]"
-      }
-    },
     "show_feature_image": {
       "type": "boolean",
       "default": true,
@@ -795,56 +797,33 @@
       "type": "color",
       "default": "#ffffff",
       "read": {
-        "css": "--color-background"
+        "css": "--color-bgr"
       }
     },
     "text_color": {
       "type": "color",
       "default": "#262626",
       "read": {
-        "css": "--color-typography"
+        "css": "--color-typ"
       }
     },
     "border_color": {
       "type": "color",
       "default": "#e6e6e6",
       "read": {
-        "css": "--color-border"
+        "css": "--color-brd"
       }
     },
-    "font_headings": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "Arima",
-        "Bricolage Grotesque",
-        "Figtree",
-        "Inter",
-        "Kalnia",
-        "Outfit",
-        "Podkova",
-        "Sen",
-        "Syne",
-        "Unbounded",
-        "System"
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
       ],
-      "default": "Syne"
-    },
-    "font_body": {
-      "type": "select",
-      "options": [
-        "Arima",
-        "Bricolage Grotesque",
-        "Figtree",
-        "Inter",
-        "Kalnia",
-        "Outfit",
-        "Podkova",
-        "Sen",
-        "Syne",
-        "Unbounded",
-        "System"
-      ],
-      "default": "Figtree"
+      "default": "body"
     },
     "header_primary_navigation": {
       "type": "boolean",
@@ -857,7 +836,19 @@
         "has": "[data-nav-styled]"
       }
     },
+    "members_links": {
+      "type": "select",
+      "options": [
+        "Portal",
+        "Theme pages"
+      ],
+      "default": "Portal"
+    },
     "show_post_card_images": {
+      "type": "boolean",
+      "default": false
+    },
+    "image_zoom": {
       "type": "boolean",
       "default": false
     },
@@ -969,46 +960,18 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
-    "font_headings": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System",
-        "DM Sans",
-        "Figtree",
-        "Inter",
-        "Kode Mono",
-        "Lexend",
-        "Noto Serif",
-        "Outift",
-        "Playfair",
-        "Sen",
-        "Source Serif 4",
-        "Space Grotesk"
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
       ],
-      "default": "DM Sans"
-    },
-    "font_body": {
-      "type": "select",
-      "options": [
-        "System",
-        "DM Sans",
-        "Figtree",
-        "Inter",
-        "Kode Mono",
-        "Lexend",
-        "Noto Serif",
-        "Outfit",
-        "Playfair",
-        "Sen",
-        "Source Serif 4",
-        "Space Grotesk"
-      ],
-      "default": "DM Sans"
+      "default": "body"
     },
     "dark_theme_logo": {
       "type": "image"
@@ -1023,6 +986,10 @@
       "type": "boolean",
       "default": true
     },
+    "image_zoom": {
+      "type": "boolean",
+      "default": false
+    },
     "header_action": {
       "type": "select",
       "options": [
@@ -1031,6 +998,14 @@
         "subscribe"
       ],
       "default": "cta"
+    },
+    "members_links": {
+      "type": "select",
+      "options": [
+        "Portal",
+        "Theme pages"
+      ],
+      "default": "Portal"
     },
     "hero_headline": {
       "type": "text",
@@ -1122,46 +1097,18 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
-    "font_headings": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System",
-        "DM Sans",
-        "Lexend",
-        "Hanken Grotesk",
-        "Plus Jakarta Sans",
-        "Domine",
-        "Recursive",
-        "Cairo",
-        "Mulish",
-        "Inter",
-        "Space Mono",
-        "Kalnia",
-        "Source Serif 4"
+        "body",
+        "heading",
+        "system",
+        "serif",
+        "mono"
       ],
-      "default": "DM Sans"
-    },
-    "font_body": {
-      "type": "select",
-      "options": [
-        "System",
-        "DM Sans",
-        "Lexend",
-        "Hanken Grotesk",
-        "Plus Jakarta Sans",
-        "Domine",
-        "Recursive",
-        "Cairo",
-        "Mulish",
-        "Inter",
-        "Space Mono"
-      ],
-      "default": "DM Sans"
+      "default": "body"
     },
     "dark_theme_logo": {
       "type": "image"
@@ -1301,34 +1248,16 @@
         "attr": "data-color-scheme"
       }
     },
-    "font_headings": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System",
-        "Inter",
-        "Cinzel",
-        "Cormorant",
-        "DM Serif Display",
-        "Philosopher",
-        "Playfair Display",
-        "Abril Fatface",
-        "DM Sans",
-        "Lexend",
-        "Inconsolata"
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
       ],
-      "default": "Philosopher"
-    },
-    "font_body": {
-      "type": "select",
-      "options": [
-        "System",
-        "Inter",
-        "Lato",
-        "Lora",
-        "Inconsolata",
-        "Quattrocento"
-      ],
-      "default": "Quattrocento"
+      "default": "system"
     },
     "dark_theme_logo": {
       "type": "image"
@@ -1392,7 +1321,8 @@
         "2-column",
         "3-column",
         "4-column",
-        "bento-grid"
+        "bento-grid",
+        "masonry"
       ],
       "default": "2-column",
       "group": "homepage"
@@ -1409,10 +1339,7 @@
         "auto"
       ],
       "default": "1/1",
-      "group": "homepage",
-      "read": {
-        "attr": "data-image"
-      }
+      "group": "homepage"
     },
     "post_card_content": {
       "type": "select",
@@ -1435,7 +1362,8 @@
         "With square image",
         "With portrait image",
         "With landscape image",
-        "With auto image"
+        "With auto image",
+        "With full image"
       ],
       "default": "With auto image",
       "group": "post"
@@ -1454,45 +1382,27 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
-    "font_headings": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "Sora",
-        "Inter",
-        "Archivo",
-        "Syne",
-        "Open Sans",
-        "Playfair Display",
-        "Space Grotesk",
-        "Red Rose",
-        "JetBrains Mono",
-        "System"
+        "body",
+        "heading",
+        "system",
+        "serif",
+        "mono"
       ],
-      "default": "Sora"
+      "default": "body"
     },
-    "font_body": {
-      "type": "select",
-      "options": [
-        "Inter",
-        "Open Sans",
-        "Classic",
-        "Humanist",
-        "Geometric",
-        "Neo Grotesk",
-        "System"
-      ],
-      "default": "System"
+    "footer_image": {
+      "type": "image"
     },
     "use_portal_links": {
       "type": "boolean",
       "default": true,
       "read": {
-        "has": "[data-portal=\"account\"]"
+        "has": "[data-portal=\"signup\"]"
       }
     },
     "hero_style": {
@@ -1504,7 +1414,7 @@
         "image-right",
         "no-image"
       ],
-      "default": "accent-background",
+      "default": "image-background",
       "group": "homepage"
     },
     "hero_headline": {
@@ -1547,10 +1457,7 @@
         "list"
       ],
       "default": "alternating-list",
-      "group": "homepage",
-      "read": {
-        "attr": "data-feed"
-      }
+      "group": "homepage"
     },
     "post_feed_toggle": {
       "type": "boolean",
@@ -1568,7 +1475,10 @@
         "hidden"
       ],
       "default": "auto",
-      "group": "homepage"
+      "group": "homepage",
+      "read": {
+        "css": "--card-ratio"
+      }
     },
     "default_post_template": {
       "type": "select",
@@ -1591,25 +1501,18 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
-    "font_family": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "Figtree",
-        "Outfit",
-        "Manrope",
-        "Space Grotesk",
-        "Inter",
-        "Hepta Slab",
-        "Podkova",
-        "Fira Code",
-        "System font"
+        "body",
+        "heading",
+        "system",
+        "serif",
+        "mono"
       ],
-      "default": "Figtree"
+      "default": "body"
     },
     "styled_header_nav_items": {
       "type": "select",
@@ -1624,7 +1527,7 @@
       "type": "boolean",
       "default": true,
       "read": {
-        "has": "[data-portal=\"account\"]"
+        "has": "[data-portal=\"signin\"]"
       }
     },
     "dark_theme_logo": {
@@ -1658,10 +1561,6 @@
       "default": "hidden",
       "group": "homepage"
     },
-    "filter_tag_slugs": {
-      "type": "text",
-      "group": "homepage"
-    },
     "post_feed_style": {
       "type": "select",
       "options": [
@@ -1674,7 +1573,7 @@
       "default": "timeline-with-content",
       "group": "homepage",
       "read": {
-        "attr": "data-feed"
+        "attr": "data-feed-wrap"
       }
     },
     "post_card_image_aspect_ratio": {
@@ -1688,10 +1587,7 @@
         "hidden"
       ],
       "default": "16/9",
-      "group": "homepage",
-      "read": {
-        "attr": "data-aspect-ratio"
-      }
+      "group": "homepage"
     }
   },
   "maali": {
@@ -1702,32 +1598,24 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
-    "font_family": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System font",
-        "Bitter",
-        "Cinzel & Fauna One",
-        "DM Serif Display & DM Sans",
-        "Inter",
-        "Libre Baskerville & Source Sans Pro",
-        "Manrope & Bitter",
-        "Outfit",
-        "Playfair Display & Inter",
-        "Poppins & Lora"
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
       ],
-      "default": "Poppins & Lora"
+      "default": "system"
     },
     "use_portal_links": {
       "type": "boolean",
       "default": true,
       "read": {
-        "has": "[data-portal=\"account\"]"
+        "has": "[data-portal=\"signin\"]"
       }
     },
     "sticky_header": {
@@ -1761,10 +1649,6 @@
       "default": "4 featured posts",
       "group": "homepage"
     },
-    "topic_section_tag_slugs": {
-      "type": "text",
-      "group": "homepage"
-    },
     "topic_section_layout": {
       "type": "select",
       "options": [
@@ -1774,18 +1658,12 @@
         "1+3"
       ],
       "default": "mixed",
-      "group": "homepage",
-      "read": {
-        "attr": "data-layout"
-      }
+      "group": "homepage"
     },
     "show_post_card_excerpts": {
       "type": "boolean",
       "default": false,
-      "group": "homepage",
-      "read": {
-        "has": "[data-excerpts=\"true\"]"
-      }
+      "group": "homepage"
     },
     "post_card_comment_count": {
       "type": "boolean",
@@ -1800,10 +1678,6 @@
         "all"
       ],
       "default": "1"
-    },
-    "featured_author_slugs": {
-      "type": "text",
-      "group": "homepage"
     },
     "default_post_template": {
       "type": "select",
@@ -1835,24 +1709,18 @@
         "light",
         "dark"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "system"
     },
-    "font_family": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System font",
-        "Figtree",
-        "Space Grotesk",
-        "Outfit",
-        "Inter",
-        "Kreon",
-        "Quicksand",
-        "Azeret Mono"
+        "body",
+        "heading",
+        "system",
+        "serif",
+        "mono"
       ],
-      "default": "Figtree"
+      "default": "body"
     },
     "header_position": {
       "type": "select",
@@ -1861,16 +1729,13 @@
         "sticky",
         "floating"
       ],
-      "default": "normal",
-      "read": {
-        "attr": "data-header"
-      }
+      "default": "normal"
     },
     "use_portal_links": {
       "type": "boolean",
       "default": true,
       "read": {
-        "has": "[data-portal=\"account\"]"
+        "has": "[data-portal=\"signin\"]"
       }
     },
     "cta_headline": {
@@ -1911,10 +1776,6 @@
       "type": "text",
       "group": "homepage"
     },
-    "resources_filter_slugs": {
-      "type": "text",
-      "group": "homepage"
-    },
     "resources_filter_position": {
       "type": "select",
       "options": [
@@ -1923,10 +1784,7 @@
         "hidden"
       ],
       "default": "sidebar",
-      "group": "homepage",
-      "read": {
-        "attr": "data-filter-position"
-      }
+      "group": "homepage"
     },
     "resources_feed_layout": {
       "type": "select",
@@ -1951,10 +1809,7 @@
         "hidden"
       ],
       "default": "small",
-      "group": "homepage",
-      "read": {
-        "attr": "data-image-style"
-      }
+      "group": "homepage"
     },
     "image_lightbox": {
       "type": "boolean",
@@ -1966,30 +1821,25 @@
     "color_scheme": {
       "type": "select",
       "options": [
+        "ivory",
         "system",
         "light",
         "dark",
         "midnight",
-        "ivory",
         "skyblue"
       ],
-      "default": "system",
-      "read": {
-        "attr": "data-color-scheme"
-      }
+      "default": "ivory"
     },
-    "font_family": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System font",
-        "Literata & Inter",
-        "Inter",
-        "Bitter",
-        "Outfit",
-        "Space Grotesk",
-        "Inconsolata"
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
       ],
-      "default": "System font"
+      "default": "system"
     },
     "header_position": {
       "type": "select",
@@ -1998,19 +1848,11 @@
         "sticky",
         "floating"
       ],
-      "default": "normal",
-      "read": {
-        "attr": "data-header"
-      }
+      "default": "normal"
     },
-    "search_type": {
-      "type": "select",
-      "options": [
-        "native",
-        "custom",
-        "none"
-      ],
-      "default": "native"
+    "show_search": {
+      "type": "boolean",
+      "default": true
     },
     "use_portal_links": {
       "type": "boolean",
@@ -2019,101 +1861,52 @@
         "has": "[data-portal=\"account\"]"
       }
     },
-    "cta_headline": {
-      "type": "text"
-    },
-    "cta_description": {
-      "type": "text"
-    },
-    "home_page_layout": {
-      "type": "select",
-      "options": [
-        "hero-as-left-sidebar",
-        "hero-as-right-sidebar",
-        "hero-with-image-on-left",
-        "hero-with-image-on-right",
-        "hero-with-image-below"
-      ],
-      "default": "hero-as-left-sidebar",
-      "group": "homepage",
-      "read": {
-        "attr": "data-layout"
-      }
-    },
-    "hero_source_page_slug": {
-      "type": "text",
-      "group": "homepage"
-    },
-    "featured_post_feed_layout": {
-      "type": "select",
-      "options": [
-        "list-with-images",
-        "list",
-        "grid-with-images",
-        "grid"
-      ],
-      "default": "list-with-images",
-      "group": "homepage",
-      "read": {
-        "attr": "data-feed-layout"
-      }
-    },
-    "post_feed_layout": {
-      "type": "select",
-      "options": [
-        "list-with-images",
-        "list",
-        "grid-with-images",
-        "grid"
-      ],
-      "default": "list-with-images",
-      "group": "homepage",
-      "read": {
-        "attr": "data-feed-layout"
-      }
-    },
-    "featured_posts_section": {
+    "start_here": {
       "type": "boolean",
       "default": true,
       "group": "homepage"
     },
-    "background_accent": {
+    "portrait_size": {
       "type": "select",
       "options": [
-        "none",
-        "brand",
-        "mango",
-        "mojito",
-        "skyline",
-        "violet",
-        "cherry",
-        "sunrise"
+        "small",
+        "medium",
+        "large",
+        "extra-large"
       ],
-      "default": "none",
-      "group": "homepage",
-      "read": {
-        "attr": "data-bg-accent"
-      }
-    },
-    "featured_tags_slugs": {
-      "type": "text",
-      "default": "",
+      "default": "small",
       "group": "homepage"
     },
-    "comment_plugin": {
+    "dark_theme_logo": {
+      "type": "image"
+    },
+    "post_list_images": {
+      "type": "boolean",
+      "default": true
+    },
+    "portrait_shape": {
       "type": "select",
       "options": [
-        "Native",
-        "Cove",
-        "Disqus",
-        "None"
+        "circle",
+        "superellipse",
+        "squircle",
+        "square"
       ],
-      "default": "None",
-      "group": "post"
+      "default": "circle",
+      "group": "homepage"
     },
-    "comment_plugin_id": {
-      "type": "text",
-      "default": "",
+    "default_post_template": {
+      "type": "select",
+      "options": [
+        "Image below the title",
+        "Background image",
+        "Full-width background image",
+        "Image on the side",
+        "Narrow image",
+        "Sidebar",
+        "Table of contents"
+      ],
+      "default": "Image below the title",
       "group": "post"
     }
   },
@@ -2121,23 +1914,22 @@
     "color_scheme": {
       "type": "select",
       "options": [
-        "System",
-        "Light",
-        "Dark"
+        "system",
+        "light",
+        "dark"
       ],
-      "default": "System"
+      "default": "system"
     },
-    "font_family": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "System font",
-        "Urbanist & Inter",
-        "DM Sans",
-        "Inter",
-        "Playfair Display & Open Sans",
-        "Roboto Mono"
+        "body",
+        "heading",
+        "system",
+        "serif",
+        "mono"
       ],
-      "default": "System font"
+      "default": "body"
     },
     "background_pattern": {
       "type": "select",
@@ -2161,27 +1953,7 @@
         "sticky",
         "floating"
       ],
-      "default": "normal",
-      "read": {
-        "attr": "data-header"
-      }
-    },
-    "search_type": {
-      "type": "select",
-      "options": [
-        "native",
-        "custom",
-        "none"
-      ],
-      "default": "native"
-    },
-    "hero_headline": {
-      "type": "text",
-      "group": "homepage"
-    },
-    "hero_description": {
-      "type": "text",
-      "group": "homepage"
+      "default": "normal"
     },
     "hero_image_style": {
       "type": "select",
@@ -2199,7 +1971,6 @@
       "type": "select",
       "options": [
         "subscribe-form",
-        "primary-cta",
         "none"
       ],
       "default": "subscribe-form",
@@ -2231,18 +2002,12 @@
         "6"
       ],
       "default": "6",
-      "group": "homepage",
-      "read": {
-        "attr": "data-count"
-      }
+      "group": "homepage"
     },
     "project_card_color": {
       "type": "boolean",
       "default": true,
-      "group": "homepage",
-      "read": {
-        "attr": "data-colors"
-      }
+      "group": "homepage"
     },
     "enable_breadcrumbs": {
       "type": "boolean",
@@ -2269,19 +2034,30 @@
   "nikko": {
     "secondary_color": {
       "type": "color",
-      "default": "#e052a5",
+      "default": "#B81F78",
       "read": {
         "css": "--color-secondary"
       }
     },
-    "default_color_scheme": {
+    "color_scheme": {
       "type": "select",
       "options": [
-        "System",
-        "Light",
-        "Dark"
+        "system",
+        "light",
+        "dark"
       ],
-      "default": "System"
+      "default": "system"
+    },
+    "ui_font_family": {
+      "type": "select",
+      "options": [
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
+      ],
+      "default": "system"
     },
     "header_position": {
       "type": "select",
@@ -2292,32 +2068,26 @@
       ],
       "default": "relative"
     },
-    "newsletter_overlay": {
-      "type": "boolean",
-      "default": false
-    },
     "use_portal_links": {
       "type": "boolean",
       "default": false,
       "read": {
-        "has": "[data-portal=\"signup\"]"
+        "has": "[data-portal=\"account/plans\"]"
       }
     },
-    "hero_type": {
+    "hero_style": {
       "type": "select",
       "options": [
-        "cta",
-        "featured-slider"
+        "profile",
+        "signup",
+        "cover"
       ],
-      "default": "cta",
+      "default": "profile",
       "group": "homepage"
     },
-    "hero_headline": {
+    "hero_label": {
       "type": "text",
-      "group": "homepage"
-    },
-    "hero_description": {
-      "type": "text",
+      "default": "",
       "group": "homepage"
     },
     "hero_form": {
@@ -2329,46 +2099,62 @@
       "type": "text",
       "group": "homepage"
     },
-    "post_feed_style": {
+    "sidebar_position": {
       "type": "select",
       "options": [
-        "list",
-        "grid"
+        "left",
+        "right"
       ],
-      "default": "list",
+      "default": "left",
       "group": "homepage"
     },
-    "post_feed_sidebar": {
-      "type": "boolean",
-      "default": true,
-      "group": "homepage"
+    "default_post_template": {
+      "type": "select",
+      "options": [
+        "default",
+        "background image",
+        "full width image",
+        "sidebar",
+        "table of contents"
+      ],
+      "default": "default",
+      "group": "post"
     },
     "enable_image_lightbox": {
       "type": "boolean",
       "default": true,
-      "group": "post"
-    },
-    "open_external_links_in_new_tab": {
-      "type": "boolean",
-      "default": false,
       "group": "post"
     }
   },
   "dashi": {
     "secondary_color": {
       "type": "color",
-      "default": "#f77a3b"
+      "default": "#ce4b08",
+      "read": {
+        "css": "--color-site-secondary"
+      }
     },
-    "default_color_scheme": {
+    "color_scheme": {
       "type": "select",
       "options": [
-        "System",
-        "Light",
-        "Dark",
-        "Whitesmoke",
-        "Midnight"
+        "system",
+        "light",
+        "dark",
+        "whitesmoke",
+        "midnight"
       ],
-      "default": "System"
+      "default": "system"
+    },
+    "ui_font_family": {
+      "type": "select",
+      "options": [
+        "body",
+        "heading",
+        "system",
+        "serif",
+        "mono"
+      ],
+      "default": "body"
     },
     "enable_sticky_header": {
       "type": "boolean",
@@ -2378,141 +2164,89 @@
       "type": "boolean",
       "default": false,
       "read": {
-        "has": "[data-portal=\"signup\"]"
+        "has": "[data-portal=\"account/plans\"]"
       }
     },
     "post_feed_style": {
       "type": "select",
       "options": [
-        "list",
-        "grid"
+        "grid",
+        "list"
       ],
-      "default": "grid",
-      "group": "homepage"
-    },
-    "post_feed_sidebar": {
-      "type": "boolean",
-      "default": false,
-      "group": "homepage"
-    },
-    "featured_slider": {
-      "type": "boolean",
-      "default": false,
-      "group": "homepage"
-    },
-    "hero_headline": {
-      "type": "text",
-      "group": "homepage"
-    },
-    "hero_description": {
-      "type": "text",
-      "group": "homepage"
-    },
-    "hero_cta_text": {
-      "type": "text",
-      "default": "Learn more",
-      "group": "homepage"
-    },
-    "hero_cta_link": {
-      "type": "text",
-      "default": "/membership/",
-      "group": "homepage"
-    },
-    "hero_stats": {
-      "type": "boolean",
-      "default": false,
-      "group": "homepage"
+      "default": "grid"
     },
     "enable_image_lightbox": {
       "type": "boolean",
       "default": true,
       "group": "post"
     },
-    "open_external_links_in_new_tab": {
-      "type": "boolean",
-      "default": false,
+    "default_post_template": {
+      "type": "select",
+      "options": [
+        "default",
+        "sidebar",
+        "table of contents"
+      ],
+      "default": "default",
       "group": "post"
     }
   },
   "joben": {
     "secondary_color": {
       "type": "color",
-      "default": "#20f3a2",
+      "default": "#49f5b3",
       "read": {
         "css": "--color-secondary"
       }
     },
-    "default_color_scheme": {
+    "color_scheme": {
       "type": "select",
       "options": [
-        "System",
-        "Light",
-        "Dark"
+        "system",
+        "light",
+        "dark"
       ],
-      "default": "System"
+      "default": "system"
     },
-    "post_feed_style": {
+    "ui_font_family": {
       "type": "select",
       "options": [
-        "list",
-        "grid"
+        "body",
+        "heading",
+        "system",
+        "serif",
+        "mono"
       ],
-      "default": "grid"
-    },
-    "post_feed_grid_columns": {
-      "type": "select",
-      "options": [
-        "2",
-        "3"
-      ],
-      "default": "3"
+      "default": "body"
     },
     "enable_sticky_header": {
       "type": "boolean",
       "default": false
     },
-    "enable_scroll_to_top": {
+    "use_portal_links": {
       "type": "boolean",
-      "default": true
+      "default": false,
+      "read": {
+        "has": "[data-portal=\"signin\"]"
+      }
     },
     "show_comment_count": {
       "type": "boolean",
       "default": false
     },
-    "hero_headline": {
-      "type": "text",
-      "group": "homepage"
-    },
-    "hero_description": {
-      "type": "text",
-      "group": "homepage"
-    },
-    "hero_form": {
-      "type": "boolean",
-      "default": true,
-      "group": "homepage"
-    },
-    "hero_stats": {
-      "type": "boolean",
-      "default": false,
-      "group": "homepage"
-    },
-    "post_card_tag_accent_bg": {
-      "type": "boolean",
-      "default": false,
-      "group": "homepage",
-      "read": {
-        "has": "[data-grid-color=\"true\"]"
-      }
+    "default_post_template": {
+      "type": "select",
+      "options": [
+        "default",
+        "sidebar",
+        "table of contents"
+      ],
+      "default": "default",
+      "group": "post"
     },
     "enable_image_lightbox": {
       "type": "boolean",
       "default": true,
-      "group": "post"
-    },
-    "open_external_links_in_new_tab": {
-      "type": "boolean",
-      "default": false,
       "group": "post"
     }
   },
@@ -2521,21 +2255,21 @@
       "type": "color",
       "default": "#ffffff",
       "read": {
-        "css": "--color-background"
+        "css": "--color-bgr"
       }
     },
     "text_color": {
       "type": "color",
       "default": "#262626",
       "read": {
-        "css": "--color-typography"
+        "css": "--color-typ"
       }
     },
     "border_color": {
       "type": "color",
       "default": "#e6e6e6",
       "read": {
-        "css": "--color-border"
+        "css": "--color-brd"
       }
     },
     "font_headings": {
@@ -2580,21 +2314,21 @@
       "type": "color",
       "default": "#ffffff",
       "read": {
-        "css": "--color-background"
+        "css": "--color-bgr"
       }
     },
     "text_color": {
       "type": "color",
       "default": "#262626",
       "read": {
-        "css": "--color-typography"
+        "css": "--color-typ"
       }
     },
     "border_color": {
       "type": "color",
       "default": "#e6e6e6",
       "read": {
-        "css": "--color-border"
+        "css": "--color-brd"
       }
     },
     "font_headings": {
@@ -2664,20 +2398,31 @@
         "css": "--color-secondary"
       }
     },
-    "default_color_scheme": {
+    "color_scheme": {
       "type": "select",
       "options": [
-        "System",
-        "Light",
-        "Dark"
+        "system",
+        "light",
+        "dark"
       ],
-      "default": "System"
+      "default": "system"
+    },
+    "ui_font_family": {
+      "type": "select",
+      "options": [
+        "heading",
+        "body",
+        "system",
+        "serif",
+        "mono"
+      ],
+      "default": "heading"
     },
     "use_portal_links": {
       "type": "boolean",
       "default": true,
       "read": {
-        "has": "[data-portal=\"signup\"]"
+        "has": "[data-portal=\"account/plans\"]"
       }
     },
     "enable_scroll_to_top": {
@@ -2689,30 +2434,6 @@
       "default": true,
       "group": "homepage"
     },
-    "homepage_layout": {
-      "type": "select",
-      "options": [
-        "posts-grid-with-sidebar",
-        "posts-list-with-sidebar",
-        "posts-grid"
-      ],
-      "default": "posts-grid-with-sidebar",
-      "group": "homepage"
-    },
-    "homepage_topics": {
-      "type": "boolean",
-      "default": true,
-      "group": "homepage"
-    },
-    "sidebar_banner": {
-      "type": "image",
-      "group": "homepage"
-    },
-    "sidebar_banner_link": {
-      "type": "text",
-      "default": "",
-      "group": "homepage"
-    },
     "enable_image_lightbox": {
       "type": "boolean",
       "default": true,
@@ -2721,11 +2442,6 @@
     "enable_progress_bar": {
       "type": "boolean",
       "default": true,
-      "group": "post"
-    },
-    "open_external_links_in_new_tab": {
-      "type": "boolean",
-      "default": false,
       "group": "post"
     }
   }

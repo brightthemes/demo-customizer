@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "sync": "node scripts/sync.mjs"
+    "sync": "node scripts/sync.mjs",
+    "demo": "node scripts/demo.mjs"
   },
   "dependencies": {
     "alpinejs": "^3.14.9"

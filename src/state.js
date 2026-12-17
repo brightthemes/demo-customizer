@@ -50,7 +50,8 @@ export function createCustomize(themeId, host) {
       this.bodyOptions = names(bodyFonts, this.body ? '' : themeFont('body'))
       for (const setting of this.settings) {
         let value = null
-        try { value = readSetting(setting.read, setting) } catch {}
+        if (setting.demo !== undefined) value = setting.demo
+        else try { value = readSetting(setting.read, setting) } catch {}
         if (value === null || value === undefined) value = setting.type === 'boolean' ? String(Boolean(setting.default)) : setting.default
         if (value !== null && value !== undefined) this.current[setting.key] = String(value)
       }

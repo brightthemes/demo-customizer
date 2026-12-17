@@ -1,0 +1,162 @@
+{
+  "array": {
+    "header_last_nav_item_styled": "true",
+    "hero_background": "accent-color",
+    "post_feed": "latest",
+    "post_feed_layout": "1-column",
+    "tags_layout": "asymmetric-grid",
+    "tag_card_background": "accent-color-pattern",
+    "hero_subscribe": "true",
+    "show_post_card_images": "false",
+    "header_primary_navigation": "true",
+    "ui_font_family": "body"
+  },
+  "auden": {
+    "homepage_featured_on_top": "true",
+    "color_scheme": "system",
+    "ui_font_family": "heading"
+  },
+  "bokeh": {
+    "grain_background": "true",
+    "post_card_image_aspect_ratio": "1/1",
+    "post_feed_style": "2-column",
+    "post_card_content": "overlay",
+    "post_card_show_tags": "false",
+    "featured_tags_style": "cards",
+    "featured_posts_section": "true",
+    "hero_image_format": "square",
+    "header_navigation": "false",
+    "color_scheme": "light"
+  },
+  "brief": {
+    "hero_text_alignment": "left",
+    "hero_cover_image_style": "none",
+    "hero_subscribe_style": "section",
+    "show_latest_issues": "true",
+    "show_link_to_archive": "true",
+    "post_feed_style": "detailed",
+    "color_scheme": "light",
+    "color_scheme_toggle_position": "footer",
+    "ui_font_family": "body"
+  },
+  "curie": {
+    "styled_header_nav_items": "Last item",
+    "post_card_image_aspect_ratio": "16/9",
+    "post_feed_style": "timeline-with-content",
+    "hero_image_style": "hidden",
+    "color_scheme": "system",
+    "ui_font_family": "body"
+  },
+  "dashi": {
+    "post_feed_style": "grid",
+    "color_scheme": "system",
+    "ui_font_family": "body"
+  },
+  "flair": {
+    "hero_background_style": "none",
+    "post_card_style": "minimal",
+    "post_feed_layout": "grid",
+    "featured_tags_layout": "list",
+    "hero_action": "subscribe-form",
+    "post_card_access": "true",
+    "header_action": "cta",
+    "color_scheme": "system"
+  },
+  "fumio": {
+    "background_pattern": "topography",
+    "project_card_color": "true",
+    "hero_image_style": "hidden",
+    "hero_cta": "subscribe-form",
+    "project_feed_layout": "asymmetric-grid",
+    "header_position": "normal",
+    "color_scheme": "system",
+    "ui_font_family": "body"
+  },
+  "gazet": {
+    "headings_font_weight": "medium",
+    "hero_posts_layout": "4-posts",
+    "hero_posts_filter": "featured",
+    "topic_section_layout": "grid-with-5-posts",
+    "members_posts_filter": "all-members",
+    "show_podcasts": "true",
+    "show_writers": "true",
+    "show_newsletters": "true",
+    "show_events": "true",
+    "header_logo_position": "left",
+    "post_card_comment_count": "false",
+    "ui_font_family": "system"
+  },
+  "joben": {
+    "show_comment_count": "true",
+    "color_scheme": "system",
+    "ui_font_family": "body"
+  },
+  "lumen": {
+    "hero_cover_image_style": "right",
+    "hero_action": "cta",
+    "job_feed_layout": "list",
+    "header_action": "cta",
+    "header_search": "true",
+    "color_scheme": "light",
+    "ui_font_family": "body"
+  },
+  "maali": {
+    "hero_layout": "4 featured posts v2",
+    "topic_section_layout": "mixed",
+    "show_post_card_excerpts": "false",
+    "post_card_tags_limit": "1",
+    "post_card_comment_count": "false",
+    "color_scheme": "light",
+    "ui_font_family": "system"
+  },
+  "nikko": {
+    "hero_style": "profile",
+    "hero_form": "true",
+    "sidebar_position": "left",
+    "header_position": "sticky",
+    "color_scheme": "light",
+    "ui_font_family": "system"
+  },
+  "pulse": {
+    "hero_style": "image on right & under header",
+    "hero_action": "podcast-links",
+    "featured_episodes_slider": "true",
+    "header_action": "listen",
+    "color_scheme": "light",
+    "ui_font_family": "body"
+  },
+  "rinne": {
+    "hero_image_style": "background-full",
+    "resources_filter_position": "sidebar",
+    "resources_feed_layout": "grid",
+    "resources_card_image": "small",
+    "header_position": "normal",
+    "color_scheme": "system",
+    "ui_font_family": "body"
+  },
+  "saaga": {
+    "post_card_image_aspect_ratio": "auto",
+    "hero_style": "image-background",
+    "featured_stories": "colored-list",
+    "post_feed_style": "alternating-list",
+    "post_feed_toggle": "true",
+    "color_scheme": "system",
+    "ui_font_family": "body"
+  },
+  "tuuli": {
+    "portrait_shape": "circle",
+    "portrait_size": "small",
+    "start_here": "true",
+    "post_list_images": "true",
+    "show_search": "true",
+    "color_scheme": "ivory",
+    "ui_font_family": "system"
+  },
+  "voice": {
+    "featured_posts_slider": "true"
+  },
+  "yoffa": {
+    "hero_cover_image_aspect_ratio": "1/1",
+    "header_subscribe_button": "true"
+  }
+}
