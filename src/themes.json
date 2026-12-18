@@ -1,4 +1,140 @@
 {
+  "grasp": {
+    "color_scheme": {
+      "type": "select",
+      "options": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "default": "light"
+    },
+    "dark_theme_logo": {
+      "type": "image"
+    },
+    "ui_font_family": {
+      "type": "select",
+      "options": [
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
+      ],
+      "default": "body"
+    },
+    "secondary_color": {
+      "type": "color",
+      "default": "#DCE5D6",
+      "read": {
+        "css": "--secondary-color"
+      }
+    },
+    "annotation_font_family": {
+      "type": "select",
+      "options": [
+        "handwritten",
+        "heading",
+        "body",
+        "system",
+        "serif",
+        "mono"
+      ],
+      "default": "handwritten"
+    },
+    "heading_font_weight": {
+      "type": "select",
+      "options": [
+        "Light",
+        "Regular",
+        "Medium",
+        "Semibold",
+        "Bold"
+      ],
+      "default": "Medium"
+    },
+    "members_links": {
+      "type": "select",
+      "options": [
+        "Portal",
+        "Theme pages"
+      ],
+      "default": "Portal"
+    },
+    "signup_button_text": {
+      "type": "text",
+      "default": ""
+    },
+    "signup_button_link": {
+      "type": "text",
+      "default": ""
+    },
+    "number_of_courses": {
+      "type": "select",
+      "options": [
+        "Auto",
+        "One",
+        "Two or more"
+      ],
+      "default": "Auto",
+      "group": "homepage"
+    },
+    "number_of_teachers": {
+      "type": "select",
+      "options": [
+        "Auto",
+        "One",
+        "Two or more"
+      ],
+      "default": "Auto",
+      "group": "homepage"
+    },
+    "portrait_shape": {
+      "type": "select",
+      "options": [
+        "Arch",
+        "Circle",
+        "Rounded"
+      ],
+      "default": "Arch",
+      "group": "homepage"
+    },
+    "course_card_style": {
+      "type": "select",
+      "options": [
+        "Auto",
+        "Large",
+        "Grid"
+      ],
+      "default": "Auto",
+      "group": "homepage"
+    },
+    "show_journal_on_home": {
+      "type": "boolean",
+      "default": true,
+      "group": "homepage"
+    },
+    "progress_tracking": {
+      "type": "select",
+      "options": [
+        "Off",
+        "Button",
+        "Button and end of lesson"
+      ],
+      "default": "Button",
+      "group": "post"
+    },
+    "enable_notes": {
+      "type": "boolean",
+      "default": true,
+      "group": "post"
+    },
+    "enable_flashcards": {
+      "type": "boolean",
+      "default": true,
+      "group": "post"
+    }
+  },
   "glass": {
     "ui_font_family": {
       "type": "select",

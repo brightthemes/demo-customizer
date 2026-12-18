@@ -86,6 +86,16 @@
     "post_card_comment_count": "false",
     "ui_font_family": "system"
   },
+  "grasp": {
+    "color_scheme": "light",
+    "ui_font_family": "body",
+    "heading_font_weight": "Medium",
+    "annotation_font_family": "handwritten",
+    "number_of_courses": "One",
+    "number_of_teachers": "Auto",
+    "portrait_shape": "Arch",
+    "show_journal_on_home": "true"
+  },
   "joben": {
     "show_comment_count": "true",
     "color_scheme": "system",

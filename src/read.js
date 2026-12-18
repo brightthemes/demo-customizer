@@ -2,6 +2,7 @@
 // (or one from `overrides`):
 //   { css: '--var' }                     a CSS variable (colors are returned as hex)
 //   { css: '--var', scale: '--prefix-' } a CSS variable set to one of --prefix-<option>
+//   { css: '--var', values }             a CSS variable whose value values maps to an option (e.g. 600 → Semibold)
 //   { attr: 'data-x', values? }          the attribute's value (values maps it to an option)
 //   { has: 'selector' }                  a boolean: whether the selector matches
 //   { match: { option: 'selector' }, scope?, otherwise?, then? }
@@ -50,6 +51,7 @@ export function readSetting(reader, setting, doc = document) {
       const options = (setting.options || []).map((option) => (typeof option === 'object' ? option.value : option))
       return options.find((option) => prop(reader.scale + option) === value) ?? null
     }
+    if (reader.values) return reader.values[value] ?? null
     return setting.type === 'color' ? toHex(value, doc) : value
   }
   return null
@@ -77,7 +79,10 @@ export function ghostFont(which, doc = document) {
 export function writeSetting(reader, value, doc = document) {
   if (!reader || value === null || value === undefined || value === '') return false
   if (reader.css) {
-    doc.documentElement.style.setProperty(reader.css, reader.scale ? 'var(' + reader.scale + value + ')' : value)
+    let raw = reader.scale ? 'var(' + reader.scale + value + ')' : value
+    if (reader.values) raw = Object.keys(reader.values).find((key) => reader.values[key] === value)
+    if (raw === undefined) return false
+    doc.documentElement.style.setProperty(reader.css, raw)
     return true
   }
   if (reader.attr) {

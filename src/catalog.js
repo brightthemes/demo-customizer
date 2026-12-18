@@ -1,4 +1,5 @@
 export const themes = [
+  { slug: 'grasp', name: 'Grasp', title: 'Grasp — Courses & Education Ghost Theme', image: 'https://brightthemes.com/images/themes/theme-grasp-screenshot.png', demo: 'https://grasp.brightthemes.com/' },
   { slug: 'glass', name: 'Glass', title: 'Glass — Atmospheric Blog & Newsletter Ghost Theme', image: 'https://brightthemes.com/images/themes/theme-glass-screenshot.png', demo: 'https://glass.brightthemes.com/' },
   { slug: 'prose', name: 'Prose', title: 'Prose — Author & Book Ghost Theme', image: 'https://brightthemes.com/images/themes/theme-prose-screenshot.png', demo: 'https://prose.brightthemes.com/' },
   { slug: 'thred', name: 'Thred', title: 'Thred — Community & Discussion Ghost Theme', image: 'https://brightthemes.com/images/themes/theme-thred-screenshot.png', demo: 'https://thred.brightthemes.com/' },
