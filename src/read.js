@@ -82,7 +82,9 @@ export function writeSetting(reader, value, doc = document) {
     let raw = reader.scale ? 'var(' + reader.scale + value + ')' : value
     if (reader.values) raw = Object.keys(reader.values).find((key) => reader.values[key] === value)
     if (raw === undefined) return false
+    // On <html> and on <body> too, where themes such as Bright set the setting's variable
     doc.documentElement.style.setProperty(reader.css, raw)
+    doc.body.style.setProperty(reader.css, raw)
     return true
   }
   if (reader.attr) {

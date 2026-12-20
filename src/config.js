@@ -7,6 +7,11 @@ import demo from './demo.json' with { type: 'json' }
 // Per theme: show (setting keys), hide (keys, e.g. a color setting), labels (key → label), covers (Ghost's site cover),
 // read (key → reader, see src/read.js) where `npm run sync` can't work out how to read a setting from the page.
 export const overrides = {
+  bright: {
+    show: ['color_scheme', 'ui_font_family', 'heading_font_weight', 'show_excerpts', 'show_subscribe', 'show_start_here', 'show_shelf', 'show_related', 'hide_feature_image'],
+    labels: { show_excerpts: 'Excerpts in post lists', show_subscribe: 'Subscribe box', show_start_here: 'Start here', show_shelf: 'Topic shelf', show_related: 'Related posts' },
+    read: { heading_font_weight: { css: '--heading-weight', values: { 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold' } } },
+  },
   grasp: {
     show: ['color_scheme', 'ui_font_family', 'heading_font_weight', 'annotation_font_family', 'number_of_courses', 'number_of_teachers', 'portrait_shape', 'course_card_style', 'show_journal_on_home'],
     labels: { annotation_font_family: 'Annotation font' },

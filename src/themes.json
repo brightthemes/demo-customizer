@@ -1,4 +1,90 @@
 {
+  "bright": {
+    "color_scheme": {
+      "type": "select",
+      "options": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "default": "system"
+    },
+    "dark_theme_logo": {
+      "type": "image"
+    },
+    "ui_font_family": {
+      "type": "select",
+      "options": [
+        "system",
+        "body",
+        "heading",
+        "serif",
+        "mono"
+      ],
+      "default": "body"
+    },
+    "heading_font_weight": {
+      "type": "select",
+      "options": [
+        "Light",
+        "Regular",
+        "Medium",
+        "Semibold",
+        "Bold"
+      ],
+      "default": "Regular"
+    },
+    "members_links": {
+      "type": "select",
+      "options": [
+        "Portal",
+        "Theme pages"
+      ],
+      "default": "Portal"
+    },
+    "cta_text": {
+      "type": "text"
+    },
+    "cta_link": {
+      "type": "text"
+    },
+    "show_excerpts": {
+      "type": "boolean",
+      "default": true
+    },
+    "show_subscribe": {
+      "type": "boolean",
+      "default": true
+    },
+    "home_headline": {
+      "type": "text",
+      "group": "homepage"
+    },
+    "home_subheading": {
+      "type": "text",
+      "group": "homepage"
+    },
+    "show_start_here": {
+      "type": "boolean",
+      "default": true,
+      "group": "homepage"
+    },
+    "show_shelf": {
+      "type": "boolean",
+      "default": true,
+      "group": "homepage"
+    },
+    "show_related": {
+      "type": "boolean",
+      "default": true,
+      "group": "post"
+    },
+    "hide_feature_image": {
+      "type": "boolean",
+      "default": false,
+      "group": "post"
+    }
+  },
   "grasp": {
     "color_scheme": {
       "type": "select",
@@ -68,6 +154,13 @@
     "signup_button_link": {
       "type": "text",
       "default": ""
+    },
+    "sticky_header": {
+      "type": "boolean",
+      "default": false,
+      "read": {
+        "has": "[data-sticky-header]"
+      }
     },
     "number_of_courses": {
       "type": "select",
