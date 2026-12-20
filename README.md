@@ -56,12 +56,15 @@ previews (`src/hosted.js`). Demos hosted elsewhere don't get it.
   Cloudflare challenge keep their previous entry). Run it after `sync`, and when a demo's settings change.
 - `npm run sync`: copies every theme's settings into `src/themes.json`, from the theme repos next to this one
   (or `THEMES_DIR`). Run it after a theme's settings change.
-- `npm run build`: writes `dist/customize.js`, which is committed: the demos load it from jsDelivr at a commit.
+- `npm run build`: writes `dist/customize.js`, which is committed: the demos load it from jsDelivr at `@main`. A push to
+  main that changes it clears jsDelivr's copy (`.github/workflows/purge.yml`; jsDelivr would otherwise keep it up to 12
+  hours).
 
 ## On a demo
 
-**Settings › Code injection › Site footer**, with the theme's slug and this repo's commit:
+**Settings › Code injection › Site footer**, with the theme's slug. The `?v=` changes every hour, so browsers don't keep
+an old build (jsDelivr tells them to keep `@main` for a week; it ignores the query itself):
 
 ```html
-<script>!function(t){function i(){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/gh/brightthemes/demo-customizer@<commit>/dist/customize.js";s.dataset.theme=t;document.body.appendChild(s)}function l(){"requestIdleCallback"in window?requestIdleCallback(i,{timeout:3e3}):setTimeout(i,2e3)}document.readyState=="complete"?l():addEventListener("load",l)}("<slug>")</script>
+<script>!function(t){function i(){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/gh/brightthemes/demo-customizer@main/dist/customize.js?v="+Math.floor(Date.now()/36e5);s.dataset.theme=t;document.body.appendChild(s)}function l(){"requestIdleCallback"in window?requestIdleCallback(i,{timeout:3e3}):setTimeout(i,2e3)}document.readyState=="complete"?l():addEventListener("load",l)}("<slug>")</script>
 ```

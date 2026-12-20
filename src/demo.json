@@ -39,6 +39,15 @@
     "color_scheme_toggle_position": "footer",
     "ui_font_family": "body"
   },
+  "bright": {
+    "color_scheme": "light",
+    "ui_font_family": "body",
+    "heading_font_weight": "Regular",
+    "show_excerpts": "true",
+    "show_subscribe": "true",
+    "show_start_here": "true",
+    "show_shelf": "true"
+  },
   "curie": {
     "styled_header_nav_items": "Last item",
     "post_card_image_aspect_ratio": "16/9",
