@@ -1,0 +1,12 @@
+# The demos load dist/customize.js from jsDelivr at @main, which jsDelivr keeps for up to 12 hours:
+# clear its copy whenever a push to main changes the build.
+name: Purge jsDelivr
+on:
+  push:
+    branches: [main]
+    paths: [dist/customize.js]
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS https://purge.jsdelivr.net/gh/${{ github.repository }}@main/dist/customize.js
